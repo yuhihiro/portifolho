@@ -4,8 +4,8 @@ import { delay } from '@/lib/utils'
 import { SectionHeading } from './SectionHeading'
 
 const facts = [
-  { icon: Briefcase, label: 'Hoje', value: 'Analista de Desenvolvimento na Zix Informática' },
-  { icon: Layers, label: 'Atuação', value: 'Web, mobile e integrações de pagamento' },
+  { icon: Briefcase, label: 'Hoje', value: `${profile.currentJob} no ${profile.currentCompany}` },
+  { icon: Layers, label: 'Atuação', value: 'Setor público, web, mobile e pagamentos' },
   { icon: MapPin, label: 'Localização', value: profile.location },
 ]
 
@@ -37,10 +37,11 @@ export function About() {
               intuitivas e elegantes.
             </p>
             <p>
-              Minha jornada começou com estágio na <span className="font-medium text-white">Natura</span>, onde
-              desenvolvi a base em desenvolvimento. Hoje atuo na{' '}
-              <span className="font-medium text-white">Zix Informática</span> como Analista de Desenvolvimento,
-              criando sistemas web e apps mobile com integrações de pagamento.
+              Hoje sou <span className="font-medium text-white">Engenheiro de Software</span> no{' '}
+              <span className="font-medium text-white">Governo de Minas Gerais</span>, criando serviços digitais
+              para o setor público. Antes, na <span className="font-medium text-white">Zix Informática</span>,
+              desenvolvi sistemas web e apps mobile com integrações de pagamento. Minha jornada começou com estágio
+              na <span className="font-medium text-white">Natura</span>.
             </p>
           </div>
 

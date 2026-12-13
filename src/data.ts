@@ -8,6 +8,8 @@ export const profile = {
   lastName: 'Kubo',
   initials: 'YK',
   role: 'Desenvolvedor Full Stack',
+  currentJob: 'Engenheiro de Software',
+  currentCompany: 'Governo de Minas Gerais',
   focus: 'UI/UX',
   location: 'Brasil',
   photo: asset('foto-perfil.webp'),
@@ -21,7 +23,7 @@ export const profile = {
 export const stats = [
   { value: '5', suffix: 'anos', label: 'de experiência com código' },
   { value: '3', suffix: 'anos', label: 'criando bots para Discord' },
-  { value: '3', suffix: 'projetos', label: 'web e mobile em destaque' },
+  { value: '4', suffix: 'projetos', label: 'web e mobile em destaque' },
 ]
 
 export const skills = [
@@ -49,11 +51,23 @@ export const skills = [
 
 export const experiences = [
   {
+    title: 'Engenheiro de Software',
+    company: 'Governo de Minas Gerais',
+    period: '',
+    type: 'Setor público',
+    current: true,
+    description: [
+      'Desenvolvimento de sistemas e serviços digitais para o setor público',
+      'Criação de interfaces acessíveis e fáceis de usar para o cidadão',
+      'Arquitetura, manutenção e evolução de aplicações web',
+    ],
+  },
+  {
     title: 'Analista de Desenvolvimento',
     company: 'Zix Informática',
-    period: 'Atual · 1 ano e 7 meses',
+    period: '1 ano e 7 meses',
     type: 'Tempo integral',
-    current: true,
+    current: false,
     description: [
       'Desenvolvimento de aplicações web com React, TypeScript e Node.js',
       'Criação de interfaces responsivas e intuitivas com foco em UX/UI',
@@ -100,11 +114,25 @@ export type Project = {
   image?: string
   imageFit?: 'cover' | 'contain'
   imageBg?: string
+  imagePosition?: string
   video?: string
   link?: string
+  url?: string
 }
 
 export const projects: Project[] = [
+  {
+    title: 'SEMDES Patrocínio',
+    category: 'Site + Sistema · Setor público',
+    description:
+      'Portal de serviços digitais da Secretaria de Mobilidade Urbana e Defesa Social da Prefeitura de Patrocínio (MG): cadastro de aplicativos e motoristas, Passe Livre e defesas e recursos de trânsito, com área administrativa.',
+    technologies: ['React', 'Vite', 'Tailwind CSS'],
+    highlights: ['Serviços digitais ao cidadão', 'Rastreabilidade e auditoria', 'Área administrativa com login'],
+    image: asset('semdes.webp'),
+    imageFit: 'cover',
+    imagePosition: 'left top',
+    url: 'https://sestranpatrocinio.com.br/',
+  },
   {
     title: 'Zix Card',
     category: 'Sistema Web',

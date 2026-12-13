@@ -11,7 +11,7 @@ function LazyVideo({ src, title }: { src: string; title: string }) {
   if (playing) {
     return (
       <video
-        className="h-full w-full bg-black object-contain"
+        className="absolute inset-0 h-full w-full bg-black object-contain"
         controls
         autoPlay
         muted
@@ -29,7 +29,7 @@ function LazyVideo({ src, title }: { src: string; title: string }) {
     <button
       type="button"
       onClick={() => setPlaying(true)}
-      className="group/play relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-accent-600/30 via-ink-900 to-sky-600/20"
+      className="group/play absolute inset-0 flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-accent-600/30 via-ink-900 to-sky-600/20"
       aria-label={`Assistir demonstração do ${title}`}
     >
       <div aria-hidden className="bg-grid absolute inset-0 opacity-60 [mask-image:none]" />
@@ -47,11 +47,12 @@ function Media({ project }: { project: Project }) {
   if (project.video) return <LazyVideo src={project.video} title={project.title} />
   if (!project.image) return null
   return (
-    <div className="h-full w-full overflow-hidden" style={{ background: project.imageBg }}>
+    <div className="absolute inset-0 overflow-hidden" style={{ background: project.imageBg }}>
       <img
         src={project.image}
         alt={`Imagem do projeto ${project.title}`}
         loading="lazy"
+        style={{ objectPosition: project.imagePosition }}
         className={cn(
           'h-full w-full transition-transform duration-700 ease-out group-hover:scale-105',
           project.imageFit === 'contain' ? 'object-contain p-10' : 'object-cover',
@@ -66,11 +67,11 @@ function ProjectCard({ project, featured, index }: { project: Project; featured?
     <article
       className={cn(
         'reveal card card-hover group flex flex-col overflow-hidden',
-        featured && 'lg:col-span-2 lg:grid lg:grid-cols-[1.4fr_1fr]',
+        featured && 'md:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-[1.4fr_1fr]',
       )}
       style={delay(index * 80)}
     >
-      <div className={cn('relative aspect-[16/10] border-b border-white/[0.06]', featured && 'lg:aspect-auto lg:min-h-[380px] lg:border-b-0 lg:border-r')}>
+      <div className={cn('relative aspect-[16/10] overflow-hidden border-b border-white/[0.06]', featured && 'lg:aspect-auto lg:min-h-[380px] lg:border-b-0 lg:border-r')}>
         <Media project={project} />
       </div>
 
@@ -111,6 +112,18 @@ function ProjectCard({ project, featured, index }: { project: Project; featured?
             </li>
           ))}
         </ul>
+
+        {project.url && (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary group mt-6 self-start"
+          >
+            Ver site no ar
+            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+        )}
       </div>
     </article>
   )
@@ -123,10 +136,10 @@ export function Projects() {
         index="04"
         eyebrow="Projetos"
         title="Trabalhos em destaque."
-        description="Sistemas web e apps mobile que desenvolvi, com integrações de pagamento reais."
+        description="Sites, sistemas web e apps mobile que desenvolvi, do setor público a integrações de pagamento."
       />
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((project, i) => (
           <ProjectCard key={project.title} project={project} featured={i === 0} index={i} />
         ))}

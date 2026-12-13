@@ -52,7 +52,7 @@ export function Experience() {
                     </p>
                   </div>
                   <div className="flex items-center gap-4">
-                    <span className="font-mono text-xs text-zinc-500">{exp.period}</span>
+                    {exp.period && <span className="font-mono text-xs text-zinc-500">{exp.period}</span>}
                     <ChevronDown
                       className={cn('h-5 w-5 shrink-0 text-zinc-500 transition-transform duration-300', isOpen && 'rotate-180')}
                     />

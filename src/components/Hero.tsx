@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, Github, Linkedin, Mail, MapPin } from 'lucide-react'
+import { ArrowDown, ArrowRight, Github, Briefcase, Linkedin, Mail } from 'lucide-react'
 import { profile, stats } from '@/data'
 import { delay } from '@/lib/utils'
 
@@ -109,11 +109,11 @@ export function Hero() {
             </div>
             <div className="absolute -bottom-5 -left-4 flex items-center gap-3 rounded-2xl border border-white/10 bg-ink-950/80 px-4 py-3 shadow-xl backdrop-blur-xl sm:-left-8">
               <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/10">
-                <MapPin className="h-4 w-4 text-accent-300" />
+                <Briefcase className="h-4 w-4 text-accent-300" />
               </span>
               <div>
-                <p className="text-sm font-semibold text-white">{profile.role}</p>
-                <p className="text-xs text-zinc-500">{profile.location}</p>
+                <p className="text-sm font-semibold text-white">{profile.currentJob}</p>
+                <p className="text-xs text-zinc-500">{profile.currentCompany}</p>
               </div>
             </div>
           </div>
