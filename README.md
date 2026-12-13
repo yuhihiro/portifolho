@@ -1,4 +1,4 @@
-# Portfólio - Matheus Yukihiro Kubo
+# Portfólio - Yukihiro Kubo
 
 🚀 **Portfólio profissional** desenvolvido com React, TypeScript e Tailwind CSS.
 
@@ -45,6 +45,10 @@ npm run deploy
 - `npm run preview` - Visualiza build localmente
 - `npm run deploy` - Faz deploy para GitHub Pages
 
+## ✏️ Editando o conteúdo
+
+Todo o texto do site (nome, projetos, experiências, stack e contatos) fica em `src/data.ts`.
+
 ## 🔧 Configuração
 
 ### Para usar com seu nome de usuário:
@@ -54,9 +58,9 @@ npm run deploy
 
 ## 📞 Contato
 
-- **LinkedIn**: [Matheus Yukihiro](https://www.linkedin.com/in/matheus-yukihiro-416640239/)
+- **LinkedIn**: [Yukihiro Kubo](https://www.linkedin.com/in/matheus-yukihiro-416640239/)
 - **GitHub**: [yuhihiro](https://github.com/yuhihiro)
-- **Email**: matheus.kubo@example.com
+- **Email**: matheusptc854@gmail.com
 
 ---
 

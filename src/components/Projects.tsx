@@ -1,165 +1,143 @@
-import { ExternalLink, Github, Eye, Heart, Play, Video } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowUpRight, Github, Play } from 'lucide-react'
+import { profile, projects, type Project } from '@/data'
+import { cn, delay } from '@/lib/utils'
+import { SectionHeading } from './SectionHeading'
 
-const projects = [
-  {
-    title: 'Zix Card',
-    description: 'Sistema completo de cartões digitais desenvolvido com React, TypeScript e Java Spring Boot. Interface moderna, responsiva e funcionalidade de gerenciamento de cartões empresariais.',
-    video: '/screen-capture.webm',
-    technologies: ['React', 'TypeScript', 'Java Spring Boot', 'Tailwind CSS', 'PostgreSQL'],
-    category: 'Sistema Web',
-    highlights: ['Interface Moderna', 'Backend Robust', 'TypeScript'],
-    color: 'from-purple-500 to-pink-500',
-    hasVideo: true,
-    demoUrl: '#',
-    githubUrl: 'https://github.com/yuhihiro'
-  },
-  {
-    title: 'Dashboard Analytics',
-    description: 'Dashboard moderno com visualizações de dados interativas, gráficos dinâmicos e interface responsiva. Desenvolvido com foco em UX/UI para melhor experiência do usuário.',
-    image: 'https://trae-api-us.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20analytics%20dashboard%20UI%20dark%20theme%20purple%20and%20blue%20colors%20clean%20design%20charts%20and%20graphs%20professional&image_size=landscape_16_9',
-    technologies: ['React', 'TypeScript', 'Chart.js', 'Tailwind CSS'],
-    category: 'Web Application',
-    highlights: ['Interface Responsiva', 'Gráficos Interativos', 'Dark Mode'],
-    color: 'from-blue-500 to-cyan-500'
-  },
-  {
-    title: 'E-commerce Platform',
-    description: 'Plataforma de e-commerce completa com carrinho de compras, sistema de pagamento e gestão de produtos. Design moderno e conversão otimizada.',
-    image: 'https://trae-api-us.mchost.guru/api/ide/v1/text_to_image?prompt=ecommerce%20website%20UI%20modern%20clean%20design%20product%20cards%20shopping%20cart%20purple%20accent%20colors%20professional%20layout&image_size=landscape_16_9',
-    technologies: ['Next.js', 'Node.js', 'PostgreSQL', 'Stripe'],
-    category: 'E-commerce',
-    highlights: ['Checkout Seguro', 'Gestão de Estoque', 'SEO Otimizado'],
-    color: 'from-green-500 to-emerald-500'
-  },
-  {
-    title: 'Task Management App',
-    description: 'Aplicação de gerenciamento de tarefas com interface intuitiva, drag-and-drop, e colaboração em tempo real. Foco na produtividade e usabilidade.',
-    image: 'https://trae-api-us.mchost.guru/api/ide/v1/text_to_image?prompt=task%20management%20app%20UI%20clean%20modern%20design%20drag%20drop%20interface%20kanban%20board%20purple%20and%20blue%20theme%20professional&image_size=landscape_16_9',
-    technologies: ['React', 'Express.js', 'Socket.io', 'MongoDB'],
-    category: 'Productivity',
-    highlights: ['Real-time', 'Drag & Drop', 'Colaborativo'],
-    color: 'from-orange-500 to-red-500'
+/** Vídeo que só baixa quando a pessoa clica em play (o arquivo é grande). */
+function LazyVideo({ src, title }: { src: string; title: string }) {
+  const [playing, setPlaying] = useState(false)
+
+  if (playing) {
+    return (
+      <video
+        className="h-full w-full bg-black object-contain"
+        controls
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-label={`Demonstração do ${title}`}
+      >
+        <source src={src} type="video/webm" />
+        Seu navegador não suporta vídeos HTML5.
+      </video>
+    )
   }
-]
+
+  return (
+    <button
+      type="button"
+      onClick={() => setPlaying(true)}
+      className="group/play relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-accent-600/30 via-ink-900 to-sky-600/20"
+      aria-label={`Assistir demonstração do ${title}`}
+    >
+      <div aria-hidden className="bg-grid absolute inset-0 opacity-60 [mask-image:none]" />
+      <span className="relative flex flex-col items-center gap-4">
+        <span className="grid h-16 w-16 place-items-center rounded-full bg-white text-ink-950 shadow-2xl shadow-accent-500/30 transition-transform duration-300 group-hover/play:scale-110">
+          <Play className="ml-0.5 h-6 w-6 fill-current" />
+        </span>
+        <span className="text-sm font-medium text-white">Assistir demo</span>
+      </span>
+    </button>
+  )
+}
+
+function Media({ project }: { project: Project }) {
+  if (project.video) return <LazyVideo src={project.video} title={project.title} />
+  if (!project.image) return null
+  return (
+    <div className="h-full w-full overflow-hidden" style={{ background: project.imageBg }}>
+      <img
+        src={project.image}
+        alt={`Imagem do projeto ${project.title}`}
+        loading="lazy"
+        className={cn(
+          'h-full w-full transition-transform duration-700 ease-out group-hover:scale-105',
+          project.imageFit === 'contain' ? 'object-contain p-10' : 'object-cover',
+        )}
+      />
+    </div>
+  )
+}
+
+function ProjectCard({ project, featured, index }: { project: Project; featured?: boolean; index: number }) {
+  return (
+    <article
+      className={cn(
+        'reveal card card-hover group flex flex-col overflow-hidden',
+        featured && 'lg:col-span-2 lg:grid lg:grid-cols-[1.4fr_1fr]',
+      )}
+      style={delay(index * 80)}
+    >
+      <div className={cn('relative aspect-[16/10] border-b border-white/[0.06]', featured && 'lg:aspect-auto lg:min-h-[380px] lg:border-b-0 lg:border-r')}>
+        <Media project={project} />
+      </div>
+
+      <div className="flex flex-1 flex-col p-6 sm:p-8">
+        <div className="flex items-center justify-between gap-4">
+          <span className="font-mono text-xs uppercase tracking-widest text-zinc-500">{project.category}</span>
+          {project.link && (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Ver ${project.title} no GitHub`}
+              className="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-zinc-400 transition-colors hover:border-white/30 hover:text-white"
+            >
+              <Github className="h-4 w-4" />
+            </a>
+          )}
+        </div>
+
+        <h3 className={cn('mt-4 font-semibold tracking-tight text-white', featured ? 'text-3xl' : 'text-2xl')}>
+          {project.title}
+        </h3>
+        <p className="mt-3 text-pretty leading-relaxed text-zinc-400">{project.description}</p>
+
+        <ul className="mt-5 space-y-1.5">
+          {project.highlights.map((h) => (
+            <li key={h} className="flex items-center gap-2 text-sm text-zinc-300">
+              <span aria-hidden className="h-1 w-1 rounded-full bg-accent-400" />
+              {h}
+            </li>
+          ))}
+        </ul>
+
+        <ul className="mt-auto flex flex-wrap gap-2 pt-6">
+          {project.technologies.map((t) => (
+            <li key={t} className="chip">
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
+  )
+}
 
 export function Projects() {
   return (
-    <section id="projects" className="py-20 bg-slate-900">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Projetos em Destaque
-          </h2>
-          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-            Alguns dos meus projetos mais recentes demonstrando minhas habilidades em desenvolvimento e design
-          </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto mt-6"></div>
-        </div>
-        
-        <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-          {projects.map((project, index) => (
-            <div 
-              key={project.title}
-              className="group relative bg-slate-800/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-slate-700/50 hover:border-slate-600/50 transition-all duration-300 hover:transform hover:scale-105"
-            >
-              <div className="relative h-48 overflow-hidden">
-                {project.hasVideo ? (
-                  <div className="relative w-full h-full bg-slate-900">
-                    <video 
-                      className="w-full h-full object-cover"
-                      controls
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
-                    >
-                      <source src={project.video} type="video/webm" />
-                      <source src={project.video.replace('.webm', '.mp4')} type="video/mp4" />
-                      Seu navegador não suporta vídeos HTML5.
-                    </video>
-                    <div className={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-10 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none`}></div>
-                    <div className="absolute top-4 right-4 bg-black/70 backdrop-blur-sm px-3 py-1 rounded-full text-white text-sm flex items-center gap-2">
-                      <Play className="w-4 h-4" />
-                      Demo
-                    </div>
-                  </div>
-                ) : (
-                  <>
-                    <img 
-                      src={project.image} 
-                      alt={project.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                    />
-                    <div className={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-20 group-hover:opacity-30 transition-opacity duration-300`}></div>
-                  </>
-                )}
-              </div>
-              
-              <div className="p-6">
-                <div className="flex items-center justify-between mb-3">
-                  <span className="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-sm border border-purple-400/30">
-                    {project.category}
-                  </span>
-                  <div className="flex gap-2">
-                    <a 
-                      href={project.githubUrl || '#'} 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="p-2 bg-slate-700/50 hover:bg-slate-700 rounded-lg transition-colors"
-                    >
-                      <Github className="w-4 h-4 text-gray-400" />
-                    </a>
-                    {project.demoUrl && project.demoUrl !== '#' && (
-                      <a 
-                        href={project.demoUrl} 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="p-2 bg-slate-700/50 hover:bg-slate-700 rounded-lg transition-colors"
-                      >
-                        <ExternalLink className="w-4 h-4 text-gray-400" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-                
-                <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-purple-400 transition-colors">
-                  {project.title}
-                </h3>
-                
-                <p className="text-gray-400 mb-4 leading-relaxed">
-                  {project.description}
-                </p>
-                
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.technologies.map((tech) => (
-                    <span 
-                      key={tech}
-                      className="px-3 py-1 bg-slate-700/50 text-gray-300 rounded-lg text-sm border border-slate-600/50"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                
-                <div className="flex flex-wrap gap-2">
-                  {project.highlights.map((highlight) => (
-                    <div key={highlight} className="flex items-center gap-1 px-3 py-1 bg-gradient-to-r from-purple-500/20 to-blue-500/20 text-purple-300 rounded-full text-sm border border-purple-400/30">
-                      <Heart className="w-3 h-3" />
-                      <span>{highlight}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-        
-        <div className="mt-12 text-center">
-          <button className="group inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-full font-semibold hover:from-purple-700 hover:to-blue-700 transition-all duration-300 transform hover:scale-105">
-            Ver Todos os Projetos
-            <ExternalLink className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </button>
-        </div>
+    <section id="projects" className="section">
+      <SectionHeading
+        index="04"
+        eyebrow="Projetos"
+        title="Trabalhos em destaque."
+        description="Sistemas web e apps mobile que desenvolvi, com integrações de pagamento reais."
+      />
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        {projects.map((project, i) => (
+          <ProjectCard key={project.title} project={project} featured={i === 0} index={i} />
+        ))}
+      </div>
+
+      <div className="reveal mt-12 flex justify-center">
+        <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn-ghost group">
+          <Github className="h-4 w-4" />
+          Ver mais no GitHub
+          <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </a>
       </div>
     </section>
   )

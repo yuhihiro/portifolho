@@ -1,112 +1,87 @@
-import { Building, Calendar, TrendingUp, Award } from 'lucide-react'
-
-const experiences = [
-  {
-    title: 'Analista de Desenvolvimento',
-    company: 'Zix Informática',
-    period: 'Atual - 1 ano e 3 meses',
-    type: 'Tempo Integral',
-    location: 'Brasil',
-    description: [
-      'Desenvolvimento de aplicações web utilizando React, TypeScript e Node.js',
-      'Criação de interfaces responsivas e intuitivas com foco em UX/UI',
-      'Implementação de APIs RESTful e integração com bancos de dados',
-      'Colaboração com equipes multidisciplinares em metodologias ágeis',
-      'Manutenção e otimização de sistemas existentes'
-    ],
-    color: 'from-blue-500 to-cyan-500',
-    icon: <Building className="w-6 h-6" />
-  },
-  {
-    title: 'Estagiário em Desenvolvimento',
-    company: 'Natura',
-    period: 'Início da carreira',
-    type: 'Estágio',
-    location: 'Brasil',
-    description: [
-      'Primeira experiência profissional no desenvolvimento de software',
-      'Aprendizado de tecnologias web e práticas de desenvolvimento',
-      'Participação em projetos de inovação e sustentabilidade',
-      'Desenvolvimento de habilidades em trabalho em equipe',
-      'Fundamentação sólida em programação e lógica'
-    ],
-    color: 'from-green-500 to-emerald-500',
-    icon: <Award className="w-6 h-6" />
-  }
-]
+import { useState } from 'react'
+import { ChevronDown } from 'lucide-react'
+import { experiences } from '@/data'
+import { cn, delay } from '@/lib/utils'
+import { SectionHeading } from './SectionHeading'
 
 export function Experience() {
+  // A experiência atual começa aberta; as outras podem ser expandidas
+  const [open, setOpen] = useState<number | null>(0)
+
   return (
-    <section id="experience" className="py-20 bg-slate-800">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Experiência Profissional
-          </h2>
-          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-            Minha trajetória profissional e conquistas ao longo da carreira
-          </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto mt-6"></div>
-        </div>
-        
-        <div className="max-w-4xl mx-auto space-y-8">
-          {experiences.map((exp, index) => (
-            <div 
-              key={exp.company}
-              className="group relative bg-slate-900/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-700/50 hover:border-slate-600/50 transition-all duration-300"
-            >
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
-                <div className="flex items-center gap-4 mb-4 md:mb-0">
-                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${exp.color} flex items-center justify-center text-white`}>
-                    {exp.icon}
-                  </div>
+    <section id="experience" className="section">
+      <SectionHeading
+        index="03"
+        eyebrow="Experiência"
+        title="Minha trajetória até aqui."
+        description="Da primeira linha de código no estágio aos sistemas em produção."
+      />
+
+      <ol className="relative space-y-4 border-l border-white/10 pl-6 sm:pl-10">
+        {experiences.map((exp, i) => {
+          const isOpen = open === i
+          return (
+            <li key={exp.company} className="reveal relative" style={delay(i * 80)}>
+              {/* Ponto da linha do tempo */}
+              <span
+                aria-hidden
+                className={cn(
+                  'absolute -left-[31px] top-8 h-3 w-3 rounded-full border-2 sm:-left-[47px]',
+                  exp.current ? 'border-emerald-400 bg-emerald-400/30' : 'border-zinc-600 bg-ink-950',
+                )}
+              />
+              <div className={cn('card', isOpen ? 'border-white/[0.14] bg-white/[0.04]' : 'card-hover')}>
+                <button
+                  type="button"
+                  onClick={() => setOpen(isOpen ? null : i)}
+                  aria-expanded={isOpen}
+                  aria-controls={`exp-${i}`}
+                  className="flex w-full flex-col gap-3 p-6 text-left sm:flex-row sm:items-center sm:justify-between sm:p-8"
+                >
                   <div>
-                    <h3 className="text-2xl font-bold text-white">{exp.title}</h3>
-                    <p className="text-lg text-purple-400 font-semibold">{exp.company}</p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-xl font-semibold text-white">{exp.title}</h3>
+                      {exp.current && (
+                        <span className="rounded-full bg-emerald-400/10 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
+                          Atual
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1 text-zinc-400">
+                      {exp.company} <span className="text-zinc-600">·</span> {exp.type}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <span className="font-mono text-xs text-zinc-500">{exp.period}</span>
+                    <ChevronDown
+                      className={cn('h-5 w-5 shrink-0 text-zinc-500 transition-transform duration-300', isOpen && 'rotate-180')}
+                    />
+                  </div>
+                </button>
+
+                <div
+                  id={`exp-${i}`}
+                  className={cn(
+                    'grid transition-[grid-template-rows] duration-300 ease-out',
+                    isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
+                  )}
+                >
+                  <div className="overflow-hidden">
+                    <ul className="space-y-3 border-t border-white/[0.06] px-6 pb-7 pt-6 sm:px-8">
+                      {exp.description.map((item) => (
+                        <li key={item} className="flex gap-3 text-zinc-400">
+                          <span aria-hidden className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-accent-400" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
-                
-                <div className="flex items-center gap-2 text-gray-400">
-                  <Calendar className="w-4 h-4" />
-                  <span>{exp.period}</span>
-                </div>
               </div>
-              
-              <div className="flex flex-wrap gap-2 mb-6">
-                <span className="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm border border-blue-400/30">
-                  {exp.type}
-                </span>
-                <span className="px-3 py-1 bg-green-500/20 text-green-300 rounded-full text-sm border border-green-400/30">
-                  {exp.location}
-                </span>
-              </div>
-              
-              <ul className="space-y-3">
-                {exp.description.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-gray-300">
-                    <div className="w-2 h-2 bg-gradient-to-r from-purple-400 to-blue-400 rounded-full mt-2 flex-shrink-0"></div>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              
-              {index === 0 && (
-                <div className="absolute -top-4 -right-4 bg-gradient-to-r from-purple-500 to-blue-500 text-white px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-2">
-                  <TrendingUp className="w-4 h-4" />
-                  Atual
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-        
-        <div className="mt-12 text-center">
-          <div className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-green-500/20 to-blue-500/20 rounded-full border border-green-400/30">
-            <Award className="w-5 h-5 text-green-400" />
-            <span className="text-green-300 font-medium">+1 ano de experiência em desenvolvimento</span>
-          </div>
-        </div>
-      </div>
+            </li>
+          )
+        })}
+      </ol>
     </section>
   )
 }

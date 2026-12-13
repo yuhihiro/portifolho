@@ -6,15 +6,16 @@ import { Experience } from '@/components/Experience'
 import { Projects } from '@/components/Projects'
 import { Contact } from '@/components/Contact'
 import { Footer } from '@/components/Footer'
+import { useReveal } from '@/hooks/useReveal'
 
 export default function Home() {
+  useReveal()
+
   return (
-    <div className="min-h-screen bg-slate-900">
+    <div className="relative min-h-screen overflow-x-clip">
       <Header />
-      <main>
-        <section id="home">
-          <Hero />
-        </section>
+      <main id="main">
+        <Hero />
         <About />
         <Skills />
         <Experience />
